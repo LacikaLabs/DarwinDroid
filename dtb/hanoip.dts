@@ -1,0 +1,488 @@
+/*
+ * Device Tree Source for Motorola Moto G60 (hanoip)
+ * Darwin 27.2 - XNU kernel
+ * Based on Linux kernel DT for hanoip + hakios patterns
+ */
+
+/dts-v1/;
+
+/ {
+    #address-cells = <2>;
+    #size-cells = <2>;
+    compatible = "motorola,hanoip", "qcom,sm7325";
+    model = "Motorola Moto G60";
+
+    aliases {
+        gpio0 = &gpio0;
+        i2c0 = &i2c0;
+        i2c1 = &i2c1;
+        i2c2 = &i2c2;
+        i2c3 = &i2c3;
+        i2c4 = &i2c4;
+        i2c5 = &i2c5;
+        i2c6 = &i2c6;
+        i2c7 = &i2c7;
+        i2c8 = &i2c8;
+        i2c9 = &i2c9;
+        i2c10 = &i2c10;
+        i2c11 = &i2c11;
+        spi0 = &spi0;
+        spi1 = &spi1;
+        spi2 = &spi2;
+        spi3 = &spi3;
+        serial0 = &uart0;
+        serial1 = &uart1;
+        serial2 = &uart2;
+        serial3 = &uart3;
+        mmc0 = &sdhci0;
+        mmc1 = &sdhci1;
+        ethernet0 = &gmac0;
+    };
+
+    chosen {
+        bootargs = "dart=0 amfi_get_out_of_my_way=1 apple_id=0 bluetooth=0 darwindroid=1 hanoip=1";
+        stdout-path = "serial0:115200n8";
+    };
+
+    memory {
+        device_type = "memory";
+        reg = <0x0 0x80000000 0x0 0x80000000>;  /* 4GB at 0x80000000 */
+    };
+
+    /* CPUs */
+    cpus {
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        cpu0: cpu@0 {
+            device_type = "cpu";
+            compatible = "arm,cortex-a77";
+            reg = <0x0>;
+            enable-method = "psci";
+            clocks = <&rpmhcc RPMH_CPU0_CLK>;
+            clock-names = "cpu";
+            operating-points-v2 = <&cpu0_opp>;
+            #cooling-cells = <2>;
+        };
+
+        cpu1: cpu@1 {
+            device_type = "cpu";
+            compatible = "arm,cortex-a77";
+            reg = <0x1>;
+            enable-method = "psci";
+            clocks = <&rpmhcc RPMH_CPU1_CLK>;
+            clock-names = "cpu";
+            operating-points-v2 = <&cpu0_opp>;
+        };
+
+        cpu2: cpu@2 {
+            device_type = "cpu";
+            compatible = "arm,cortex-a77";
+            reg = <0x2>;
+            enable-method = "psci";
+            clocks = <&rpmhcc RPMH_CPU2_CLK>;
+            clock-names = "cpu";
+            operating-points-v2 = <&cpu0_opp>;
+        };
+
+        cpu3: cpu@3 {
+            device_type = "cpu";
+            compatible = "arm,cortex-a77";
+            reg = <0x3>;
+            enable-method = "psci";
+            clocks = <&rpmhcc RPMH_CPU3_CLK>;
+            clock-names = "cpu";
+            operating-points-v2 = <&cpu0_opp>;
+        };
+
+        cpu4: cpu@4 {
+            device_type = "cpu";
+            compatible = "arm,cortex-a55";
+            reg = <0x100>;
+            enable-method = "psci";
+            clocks = <&rpmhcc RPMH_CPU4_CLK>;
+            clock-names = "cpu";
+            operating-points-v2 = <&cpu4_opp>;
+        };
+
+        cpu5: cpu@5 {
+            device_type = "cpu";
+            compatible = "arm,cortex-a55";
+            reg = <0x101>;
+            enable-method = "psci";
+            clocks = <&rpmhcc RPMH_CPU5_CLK>;
+            clock-names = "cpu";
+            operating-points-v2 = <&cpu4_opp>;
+        };
+
+        cpu6: cpu@6 {
+            device_type = "cpu";
+            compatible = "arm,cortex-a55";
+            reg = <0x102>;
+            enable-method = "psci";
+            clocks = <&rpmhcc RPMH_CPU6_CLK>;
+            clock-names = "cpu";
+            operating-points-v2 = <&cpu4_opp>;
+        };
+
+        cpu7: cpu@7 {
+            device_type = "cpu";
+            compatible = "arm,cortex-a55";
+            reg = <0x103>;
+            enable-method = "psci";
+            clocks = <&rpmhcc RPMH_CPU7_CLK>;
+            clock-names = "cpu";
+            operating-points-v2 = <&cpu4_opp>;
+        };
+    };
+
+    /* OPP tables for CPU frequencies */
+    cpu0_opp: opp-table-0 {
+        compatible = "operating-points-v2";
+        opp-shared;
+        opp-1804800000 { opp-hz = /bits/ 64 <1804800000>; opp-microvolt = <1150000>; };
+        opp-1708800000 { opp-hz = /bits/ 64 <1708800000>; opp-microvolt = <1100000>; };
+        opp-1612800000 { opp-hz = /bits/ 64 <1612800000>; opp-microvolt = <1050000>; };
+        opp-1516800000 { opp-hz = /bits/ 64 <1516800000>; opp-microvolt = <1000000>; };
+        opp-1420800000 { opp-hz = /bits/ 64 <1420800000>; opp-microvolt = <950000>; };
+        opp-1324800000 { opp-hz = /bits/ 64 <1324800000>; opp-microvolt = <900000>; };
+        opp-1228800000 { opp-hz = /bits/ 64 <1228800000>; opp-microvolt = <850000>; };
+        opp-1132800000 { opp-hz = /bits/ 64 <1132800000>; opp-microvolt = <800000>; };
+        opp-1036800000 { opp-hz = /bits/ 64 <1036800000>; opp-microvolt = <775000>; };
+        opp-940800000  { opp-hz = /bits/ 64 <940800000>;  opp-microvolt = <750000>; };
+        opp-844800000  { opp-hz = /bits/ 64 <844800000>;  opp-microvolt = <725000>; };
+        opp-748800000  { opp-hz = /bits/ 64 <748800000>;  opp-microvolt = <700000>; };
+        opp-652800000  { opp-hz = /bits/ 64 <652800000>;  opp-microvolt = <675000>; };
+        opp-556800000  { opp-hz = /bits/ 64 <556800000>;  opp-microvolt = <650000>; };
+        opp-460800000  { opp-hz = /bits/ 64 <460800000>;  opp-microvolt = <625000>; };
+        opp-364800000  { opp-hz = /bits/ 64 <364800000>;  opp-microvolt = <600000>; };
+    };
+
+    cpu4_opp: opp-table-1 {
+        compatible = "operating-points-v2";
+        opp-shared;
+        opp-1804800000 { opp-hz = /bits/ 64 <1804800000>; opp-microvolt = <1100000>; };
+        opp-1708800000 { opp-hz = /bits/ 64 <1708800000>; opp-microvolt = <1050000>; };
+        opp-1612800000 { opp-hz = /bits/ 64 <1612800000>; opp-microvolt = <1000000>; };
+        opp-1516800000 { opp-hz = /bits/ 64 <1516800000>; opp-microvolt = <950000>; };
+        opp-1420800000 { opp-hz = /bits/ 64 <1420800000>; opp-microvolt = <900000>; };
+        opp-1324800000 { opp-hz = /bits/ 64 <1324800000>; opp-microvolt = <850000>; };
+        opp-1228800000 { opp-hz = /bits/ 64 <1228800000>; opp-microvolt = <800000>; };
+        opp-1132800000 { opp-hz = /bits/ 64 <1132800000>; opp-microvolt = <750000>; };
+        opp-1036800000 { opp-hz = /bits/ 64 <1036800000>; opp-microvolt = <725000>; };
+        opp-940800000  { opp-hz = /bits/ 64 <940800000>;  opp-microvolt = <700000>; };
+        opp-844800000  { opp-hz = /bits/ 64 <844800000>;  opp-microvolt = <675000>; };
+        opp-748800000  { opp-hz = /bits/ 64 <748800000>;  opp-microvolt = <650000>; };
+        opp-652800000  { opp-hz = /bits/ 64 <652800000>;  opp-microvolt = <625000>; };
+        opp-556800000  { opp-hz = /bits/ 64 <556800000>;  opp-microvolt = <600000>; };
+        opp-460800000  { opp-hz = /bits/ 64 <460800000>;  opp-microvolt = <575000>; };
+        opp-364800000  { opp-hz = /bits/ 64 <364800000>;  opp-microvolt = <550000>; };
+    };
+
+    /* PSCI */
+    psci {
+        compatible = "arm,psci-1.0";
+        method = "smc";
+    };
+
+    /* Timer */
+    timer {
+        compatible = "arm,armv8-timer";
+        interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
+                     <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
+                     <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
+                     <GIC_PPI 10 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>;
+        clock-frequency = <19200000>;
+        arm,no-tick-in-suspend;
+    };
+
+    /* Clock controller */
+    gcc: clock-controller@100000 {
+        compatible = "qcom,sm7325-gcc";
+        reg = <0x0 0x100000 0x0 0x100000>;
+        #clock-cells = <1>;
+        #reset-cells = <1>;
+        clocks = <&xo_board>, <&xo_div4>;
+        clock-names = "xo", "xo_div4";
+    };
+
+    xo_board: xo {
+        compatible = "fixed-clock";
+        #clock-cells = <0>;
+        clock-frequency = <19200000>;
+        clock-output-names = "xo_board";
+    };
+
+    xo_div4: xo-div4 {
+        compatible = "fixed-factor-clock";
+        #clock-cells = <0>;
+        clocks = <&xo_board>;
+        clock-div = <4>;
+        clock-mult = <1>;
+        clock-output-names = "xo_div4";
+    };
+
+    /* RPMh clock controller */
+    rpmhcc: clock-controller@600000 {
+        compatible = "qcom,rpmhcc";
+        reg = <0x0 0x600000 0x0 0x10000>;
+        #clock-cells = <1>;
+        clocks = <&xo_board>;
+        clock-names = "xo";
+    };
+
+    /* Interrupt controller */
+    intc: interrupt-controller@8000000 {
+        compatible = "arm,gic-v3";
+        #interrupt-cells = <3>;
+        #address-cells = <0>;
+        interrupt-controller;
+        reg = <0x0 0x8000000 0x0 0x10000>,  /* GICD */
+              <0x0 0x8010000 0x0 0x10000>,  /* GICR */
+              <0x0 0x8080000 0x0 0x10000>;  /* GITS */
+        interrupts = <GIC_PPI 9 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_HIGH)>;
+    };
+
+    /* IOMMU */
+    iommu@10000000 {
+        compatible = "arm,smmu-v3";
+        reg = <0x0 0x10000000 0x0 0x20000>;
+        #iommu-cells = <0>;
+        interrupts = <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 101 IRQ_TYPE_LEVEL_HIGH>;
+        dma-coherent;
+    };
+
+    /* PCIe */
+    pcie@1c000000 {
+        compatible = "qcom,pcie-sm7325";
+        reg = <0x0 0x1C000000 0x0 0x100000>;
+        #address-cells = <3>;
+        #size-cells = <2>;
+        #interrupt-cells = <1>;
+        ranges = <0x82000000 0x0 0x20000000 0x0 0x20000000 0x0 0x10000000
+                  0x81000000 0x0 0x10000000 0x0 0x10000000 0x0 0x100000>;
+        bus-range = <0x0 0xff>;
+        device_type = "pci";
+        interrupts = <GIC_SPI 200 IRQ_TYPE_LEVEL_HIGH>;
+        interrupt-map-mask = <0 0 0 0x7>;
+        interrupt-map = <0 0 0 1 &intc 0 200 4>,
+                        <0 0 0 2 &intc 0 201 4>,
+                        <0 0 0 3 &intc 0 202 4>,
+                        <0 0 0 4 &intc 0 203 4>;
+        status = "okay";
+
+        wifi: wifi@0,0 {
+            compatible = "brcm,bcm4375";
+            reg = <0x0 0x0 0x0 0x0 0x0>;
+            interrupts = <GIC_SPI 204 IRQ_TYPE_LEVEL_HIGH>;
+            status = "okay";
+        };
+
+        gpu: gpu@0,1 {
+            compatible = "qcom,adreno-619";
+            reg = <0x0 0x1 0x0 0x0 0x0>;
+            interrupts = <GIC_SPI 205 IRQ_TYPE_LEVEL_HIGH>;
+            status = "okay";
+        };
+    };
+
+    /* GPIO */
+    gpio0: gpio@a00000 {
+        compatible = "qcom,tlmm";
+        reg = <0x0 0xA00000 0x0 0x100000>;
+        gpio-controller;
+        #gpio-cells = <2>;
+        interrupt-controller;
+        #interrupt-cells = <2>;
+        interrupts = <GIC_SPI 50 IRQ_TYPE_LEVEL_HIGH>;
+    };
+
+    /* I2C controllers */
+    i2c0: i2c@880000 {
+        compatible = "qcom,geni-i2c";
+        reg = <0x0 0x880000 0x0 0x10000>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+        clocks = <&gcc GCC_I2C0_CLK>;
+        clock-names = "se";
+        status = "okay";
+
+        /* Touchscreen - Goodix */
+        touchscreen@14 {
+            compatible = "goodix,gt9886";
+            reg = <0x14>;
+            interrupt-parent = <&gpio0>;
+            interrupts = <45 IRQ_TYPE_EDGE_FALLING>;
+            reset-gpios = <&gpio0 46 GPIO_ACTIVE_LOW>;
+            status = "okay";
+        };
+
+        /* Audio codec */
+        wcd934x: codec@1a {
+            compatible = "qcom,wcd934x";
+            reg = <0x1a>;
+            interrupt-parent = <&gpio0>;
+            interrupts = <47 IRQ_TYPE_EDGE_FALLING>;
+            status = "okay";
+        };
+    };
+
+    i2c1: i2c@884000 {
+        compatible = "qcom,geni-i2c";
+        reg = <0x0 0x884000 0x0 0x10000>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+        clocks = <&gcc GCC_I2C1_CLK>;
+        clock-names = "se";
+        status = "okay";
+    };
+
+    i2c2: i2c@888000 {
+        compatible = "qcom,geni-i2c";
+        reg = <0x0 0x888000 0x0 0x10000>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+        clocks = <&gcc GCC_I2C2_CLK>;
+        clock-names = "se";
+        status = "okay";
+
+        /* PMIC */
+        pmic@2d {
+            compatible = "qcom,pmic-sm7325";
+            reg = <0x2d>;
+            interrupt-parent = <&gpio0>;
+            interrupts = <48 IRQ_TYPE_LEVEL_LOW>;
+            status = "okay";
+
+            /* Battery charger */
+            charger {
+                compatible = "qcom,sm7325-charger";
+                status = "okay";
+            };
+
+            /* Fuel gauge */
+            fuel-gauge {
+                compatible = "qcom,sm7325-fg";
+                status = "okay";
+            };
+        };
+    };
+
+    /* Display - MIPI DSI */
+    dsi: dsi@ae00000 {
+        compatible = "qcom,mdss-dsi";
+        reg = <0x0 0xAE00000 0x0 0x100000>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+        clocks = <&gcc GCC_MDP_CLK>, <&gcc GCC_DSI_CLK>;
+        clock-names = "mdp", "dsi";
+        interrupts = <GIC_SPI 150 IRQ_TYPE_LEVEL_HIGH>;
+        status = "okay";
+
+        panel@0 {
+            compatible = "motorola,hanoip-panel";
+            reg = <0x0>;
+            #address-cells = <1>;
+            #size-cells = <0>;
+            status = "okay";
+
+            panel-init-sequence = [
+                0x11 0x00  /* Sleep out */
+                0xFF 0x78  /* Command 2 enable */
+                0x29 0x00  /* Display on */
+            ];
+        };
+    };
+
+    /* SDHCI - UFS */
+    sdhci0: sdhci@8400000 {
+        compatible = "qcom,sdhci-msm";
+        reg = <0x0 0x8400000 0x0 0x10000>;
+        interrupts = <GIC_SPI 80 IRQ_TYPE_LEVEL_HIGH>;
+        clocks = <&gcc GCC_UFS_CLK>;
+        clock-names = "core";
+        bus-width = <8>;
+        cap-sd-highspeed;
+        cap-mmc-highspeed;
+        non-removable;
+        status = "okay";
+    };
+
+    /* UFS */
+    ufs: ufs@1d840000 {
+        compatible = "qcom,ufs-qmp";
+        reg = <0x0 0x1D840000 0x0 0x10000>;
+        interrupts = <GIC_SPI 120 IRQ_TYPE_LEVEL_HIGH>;
+        clocks = <&gcc GCC_UFS_CLK>, <&gcc GCC_UFS_PHY_CLK>;
+        clock-names = "core", "phy";
+        phys = <&ufs_phy>;
+        phy-names = "ufs";
+        status = "okay";
+    };
+
+    ufs_phy: ufs-phy@1d840000 {
+        compatible = "qcom,ufs-phy";
+        reg = <0x0 0x1D840000 0x0 0x10000>;
+        clocks = <&gcc GCC_UFS_PHY_CLK>;
+        clock-names = "phy";
+        #phy-cells = <0>;
+        status = "okay";
+    };
+
+    /* USB */
+    usb@e000000 {
+        compatible = "qcom,usb31-msm";
+        reg = <0x0 0xE000000 0x0 0x10000>;
+        interrupts = <GIC_SPI 90 IRQ_TYPE_LEVEL_HIGH>;
+        clocks = <&gcc GCC_USB3_CLK>, <&gcc GCC_USB3_PHY_CLK>;
+        clock-names = "core", "phy";
+        phys = <&usb3_phy>;
+        phy-names = "usb3";
+        dr_mode = "otg";
+        status = "okay";
+    };
+
+    usb3_phy: usb3-phy@e000000 {
+        compatible = "qcom,usb3-phy";
+        reg = <0x0 0xE000000 0x0 0x10000>;
+        clocks = <&gcc GCC_USB3_PHY_CLK>;
+        clock-names = "phy";
+        #phy-cells = <0>;
+        status = "okay";
+    };
+
+    /* Serial (UART) */
+    uart0: serial@8a0000 {
+        compatible = "qcom,msm-serial";
+        reg = <0x0 0x8A0000 0x0 0x10000>;
+        interrupts = <GIC_SPI 30 IRQ_TYPE_LEVEL_HIGH>;
+        clocks = <&gcc GCC_UART0_CLK>;
+        clock-names = "se";
+        status = "okay";
+    };
+
+    /* Crypto */
+    crypto@2000000 {
+        compatible = "qcom,sm7325-crypto";
+        reg = <0x0 0x2000000 0x0 0x10000>;
+        interrupts = <GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>;
+        clocks = <&gcc GCC_CRYPTO_CLK>;
+        status = "okay";
+    };
+
+    /* Thermal */
+    thermal {
+        compatible = "qcom,sm7325-thermal";
+        #thermal-sensor-cells = <1>;
+        interrupts = <GIC_SPI 140 IRQ_TYPE_LEVEL_HIGH>;
+        clocks = <&gcc GCC_THERMAL_CLK>;
+        status = "okay";
+    };
+
+    /* PMIC regulators */
+    regulators {
+        compatible = "qcom,pmic-regulators";
+        interrupt-parent = <&gpio0>;
+    };
+};
